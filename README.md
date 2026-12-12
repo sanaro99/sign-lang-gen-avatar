@@ -1,5 +1,11 @@
 # Bruce avatar model (GenSL test character)
 
+> **This repo is now the demo website only.** The full pipeline (speech to text, gloss, SignIR check,
+> signing planner, motion library, Chrome extension) moved on 2026-12-12, with its full history, to the
+> `gensl/` folder of [sanaro99/sign-lang-gen](https://github.com/sanaro99/sign-lang-gen). Bruce's model
+> files stay here because that repo is public. Your local `pipeline/` folder (motion data, settings, models)
+> belongs in `sign-lang-gen/gensl/pipeline/` now.
+
 ## What this is
 
 `bruce.glb` is a realistic 3D person for testing GenSL's signing avatar in a web browser. It is the
@@ -34,7 +40,7 @@ because its terms can change: https://www.metahuman.com/license
 | `avatar.html` | The full signing avatar (signs, face markers, mouth shapes) with a control interface for other programs |
 | `DRIVING.md` | **How a program (e.g. the YouTube extension) drives the avatar**, with a content-script sketch |
 | `driver-example.html`, `sample-captions.json` | Working example: a caption timeline in the translator's output format driving the avatar |
-| `pipeline/` | **The whole speech-to-sign pipeline**: local service (speech to text, gloss, SignIR check, signing plan, recorded motion) and the YouTube extension that shows Bruce. See `pipeline/README.md` |
+| `demo/index.html` | The demo page: Bruce signs a clip, either replaying a saved run or live from the pipeline service |
 | `tools/smooth.mjs`, `tools/trim.mjs` | The scripts that made this file from the converter's output (see "Rebuilding") |
 
 ## Quick start

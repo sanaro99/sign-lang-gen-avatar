@@ -123,7 +123,7 @@ Notes for the extension:
 
 ## Recorded motion: `slg-motion/1`
 
-The pipeline service in this repository (`pipeline/service/voice/motion.py`, see `pipeline/README.md`) sends one self-contained
+The pipeline service (in sign-lang-gen: `gensl/pipeline/service/voice/motion.py`, see `gensl/pipeline/README.md`) sends one self-contained
 handoff per sentence with recorded motion (Studio Galt mocap, CC0; 3D-LEX mocap, CC BY 4.0; motion estimated from WLASL videos,
 non-commercial) embedded. Play it with:
 
@@ -145,7 +145,7 @@ samples a handoff offline at 60 fps without playing it. `avatar.html?motion=file
 - **Hand-made items know only 8 signs**: HELLO, ME, YOU, DEAF, NOT, UNDERSTAND, THANK-YOU, I-LOVE-YOU. Recorded
   motion (above) covers about 3,500 glosses: Studio Galt (mostly A–D, one hearing signer), about 570 everyday
   signs from 3D-LEX (native signers, rougher finger data) and about 1,000 more from WLASL videos (rougher still,
-  and non-commercial). None is reviewed by Deaf signers yet. `pipeline/README.md` explains how sources are added.
+  and non-commercial). None is reviewed by Deaf signers yet. `gensl/pipeline/README.md` in sign-lang-gen explains how sources are added.
 - The hand-made signs are rough approximations, right hand only.
 - Recorded clips have no face data; the face comes from the planner's tracks. Contact with the body is not
   checked for recorded clips.

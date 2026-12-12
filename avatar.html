@@ -309,7 +309,7 @@ const signAvatar = window.signAvatar = {
   setSpeed(x){ speed = THREE.MathUtils.clamp(Number.isFinite(+x) ? +x : 1, 0, 3); }   // 0 pauses (e.g. when the video pauses)
 };
 // ---------- recorded motion: the slg-motion/1 handoff ----------
-// The pipeline service (pipeline/service/voice/motion.py in this repository) sends one self-contained object per
+// The pipeline service (gensl/pipeline/service/voice/motion.py in sign-lang-gen) sends one self-contained object per
 // sentence: signs with timing, holds, size, tension, signing-space offset and aim; embedded clips of recorded
 // motion (world-space rotation deltas from a T-pose, frame +Y up, facing +Z); and a 50 ms face track whose
 // grammar brows are already protected from affect. Each clip is retargeted to Bruce once per handoff:
