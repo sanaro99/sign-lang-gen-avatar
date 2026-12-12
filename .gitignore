@@ -3,11 +3,6 @@ node_modules/
 Thumbs.db
 .env
 
-# pipeline: local settings, models, motion data and caches stay off git
-pipeline/config.json
-pipeline/motion-assets/
-pipeline/service/models/
-pipeline/service/rehearsal/
-pipeline/**/.venv/
-__pycache__/
-pipeline/extension/dist/
+# Demo clip and saved plans are local (the clip may be someone else's audio)
+demo/clip.*
+demo/plans.json
