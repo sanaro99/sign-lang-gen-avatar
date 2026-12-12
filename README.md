@@ -2,8 +2,8 @@
 
 > **This repo is now the demo website only.** The full pipeline (speech to text, gloss, SignIR check,
 > signing planner, motion library, Chrome extension) moved on 2026-12-12, with its full history, to the
-> `gensl/` folder of [sanaro99/sign-lang-gen](https://github.com/sanaro99/sign-lang-gen). Bruce's model
-> files stay here because that repo is public. Your local `pipeline/` folder (motion data, settings, models)
+> `gensl/` folder of [sanaro99/sign-lang-gen](https://github.com/sanaro99/sign-lang-gen), which also has a
+> copy of Bruce. This repo keeps Bruce and the pages for the website. Your local `pipeline/` folder (motion data, settings, models)
 > belongs in `sign-lang-gen/gensl/pipeline/` now.
 
 ## What this is
