@@ -1,117 +1,77 @@
-# Bruce avatar model (GenSL test character)
+# GenSL demo page: a 3D signer in your browser
 
-> **This repo is now the demo website only.** The full pipeline (speech to text, gloss, SignIR check,
-> signing planner, motion library, Chrome extension) moved on 2026-12-12, with its full history, to the
-> `gensl/` folder of [sanaro99/sign-lang-gen](https://github.com/sanaro99/sign-lang-gen), which also has a
-> copy of Bruce. This repo keeps Bruce and the pages for the website. Your local `pipeline/` folder (motion data, settings, models)
-> belongs in `sign-lang-gen/gensl/pipeline/` now.
+This repository shows a realistic 3D person signing in American Sign Language (ASL) on an ordinary web page. You can
+make the person sign, change the face and hands, or play a demo clip.
 
-## What this is
+It is the part of the GenSL project you can *see*. The listening, translating and checking happen in the other two
+repositories.
 
-`bruce.glb` is a realistic 3D person for testing GenSL's signing avatar in a web browser. It is the
-MetaHuman character "Bruce", made with Epic's MetaHuman Creator and converted to glTF by the open-source
-project github.com/creategamecharacters/metahuman-to-glb. We then cleaned it up for signing:
+> **This is a research prototype.** No Deaf signer has reviewed the signing yet, so please don't treat it as correct ASL.
 
-- upper body only (legs and shoes removed), no beard, plain white jacket
-- jacket skin weights smoothed so the sleeves and shoulders don't tear when the arms move
-- lightly compressed (meshopt): 24.7 MB, and it looks the same as the 85 MB original
+<img src="docs/signing-demo.webp" width="520" alt="The 3D signer signing three short sentences: &quot;Hello, I am Deaf&quot;, &quot;I don't understand&quot; and &quot;Thank you&quot;. The written signs light up one by one below.">
 
-It is the model behind the live demo (https://claude.ai/artifact/7JQo6RpuQnpMsBPF9oMDYb). That page's code
-is `avatar.html` in this folder.
+*Recorded from the page in this repository. The gray and blue labels are the signs, in ASL order; blue is the one being
+signed.*
 
-**Licence: commercial use is allowed.** Two sets of terms apply, and both permit it:
+## The big picture
 
-- The converter's code is under the MIT licence, which allows commercial use.
-- The character is a MetaHuman, so Epic's MetaHuman licence also applies. Since June 2025 MetaHumans can be used
-  in any engine or software, including web pages like ours, and in commercial products. They are free for anyone
-  with under $1 million a year in revenue. Above that, Unreal Engine seat licences are needed. The one firm rule
-  is: don't use MetaHumans to train or improve AI models. Using them in a product that has AI in it is fine.
+GenSL listens to an online video and shows a 3D signer next to it. The colored boxes are the parts in **this** repository.
 
-So GenSL can use Bruce beyond research, in the product too. Check Epic's licence page again before launch,
-because its terms can change: https://www.metahuman.com/license
+![Six steps from a video's speech to signing: listen, write it down, translate, check meaning, plan, sign. This repository covers the last step, the 3D signer, and the demo web page. The other steps are in the sign-lang-gen and signir repositories.](docs/how-it-fits.svg)
 
-## What's in this folder
-
-| File | What it is |
+| Repository | What it does, in one line |
 |---|---|
-| `bruce.glb` | The model: body, face, clothes, three skeletons, 51 face shapes |
-| `textures/` | Cut-out (alpha) textures for the hair, eyebrows, mustache and eyelashes. The page loads them separately |
-| `example.html` | A small working page: loads Bruce, has sliders for eyebrows, jaw and head turn |
-| `avatar.html` | The full signing avatar (signs, face markers, mouth shapes) with a control interface for other programs |
-| `DRIVING.md` | **How a program (e.g. the YouTube extension) drives the avatar**, with a content-script sketch |
-| `driver-example.html`, `sample-captions.json` | Working example: a caption timeline in the translator's output format driving the avatar |
-| `demo/index.html` | The demo page: Bruce signs a clip, either replaying a saved run or live from the pipeline service |
-| `tools/smooth.mjs`, `tools/trim.mjs` | The scripts that made this file from the converter's output (see "Rebuilding") |
+| [sign-lang-gen](https://github.com/sanaro99/sign-lang-gen) | The main project: hears the video, translates it, plans the signing and shows the signer |
+| [signir](https://github.com/sanaro99/signir) | The fact-checker: makes sure the translation didn't change the meaning |
+| **sign-lang-gen-avatar** (you are here) | The demo page: shows the same 3D signer in an ordinary browser tab |
 
-## Quick start
+**How they connect:** sign-lang-gen works out *what* to sign and *how*, after signir has checked the meaning. It sends
+that plan to the 3D signer. The browser add-on uses its own copy of the signer, which lives in
+[sign-lang-gen](https://github.com/sanaro99/sign-lang-gen/tree/main/gensl). The copy here is for demos.
 
-From this folder:
+## How it works
 
+```mermaid
+flowchart LR
+    P["Signs to make, plus<br/>the face and the timing"] --> A["Signer page<br/>(avatar.html)"]
+    M["3D character<br/>body, face, clothes, hair"] --> A
+    A --> S["A person signing<br/>in your browser"]
 ```
+
+The face matters as much as the hands. In ASL, raised eyebrows can turn a sentence into a yes/no question, and a
+head-shake can mean "not". So the 3D signer moves the eyebrows, mouth and head as well as the hands.
+
+## Try it
+
+From this folder, run:
+
+```bash
 python3 -m http.server 8000
 ```
 
-Then open http://localhost:8000/example.html (the simple version), http://localhost:8000/avatar.html (the full
-avatar) or http://localhost:8000/driver-example.html (a program driving it, see DRIVING.md). Opening the file straight from disk won't work, because browsers
-block loading the model that way.
+Then open one of these. Double-clicking the files won't work, because browsers block them from loading the 3D character.
 
-## What the model contains
+| Open this | What you'll see |
+|---|---|
+| <http://localhost:8000/avatar.html> | The full signer. Try signs, faces, mouth shapes and hand shapes |
+| <http://localhost:8000/example.html> | A simple first look, with a few sliders |
+| <http://localhost:8000/driver-example.html> | The signer following a list of captions, as it would next to a video |
+| <http://localhost:8000/demo/> | A spoken clip being signed. It needs your own sound clip, and either a saved run or the main project running. The steps are at the top of `demo/index.html` |
 
-- **Face:** 51 face shapes with Apple ARKit names, such as `browInnerUp`, `jawOpen`, `mouthPucker`, `cheekPuff`
-  and `tongueOut`. In the file they are named like `AK_17_JawOpen`. Remove the `AK_NN_` prefix and make the
-  first letter lower case to get the ARKit name. This means face-tracking data in ARKit format can drive the
-  face directly.
-- **Hands:** 15 finger joints per hand, plus MetaHuman's extra knuckle and palm helper joints.
-- **Body joints:** Unreal-style names (`spine_05`, `neck_01`, `head`, `clavicle_r`, `upperarm_r`, `lowerarm_r`,
-  `hand_r`, `index_01_r`...). Copies of these joints end in `_1` or `_2`.
-- The file's starting pose is a T-pose (arms straight out).
+## What it can't do yet
 
-## Five things to know before using it (all shown in example.html)
+- **On its own, it knows only 8 signs**, and they are rough, hand-made ones. The library of about 4,200 recorded signs
+  belongs to the [main project](https://github.com/sanaro99/sign-lang-gen/tree/main/gensl/pipeline).
+- **The lips don't fully close**, so some mouth shapes look slightly open.
+- **Up close, bent knuckles** show small rough edges.
 
-1. **Load it with the meshopt decoder.** In Three.js:
-   `loader.setMeshoptDecoder(MeshoptDecoder)`.
-2. **Three skeletons.** The face, body and clothes each have their own copy of the skeleton. Move only the
-   body skeleton (the one used by `SKM_Bruce_BodyMesh`), then copy each joint's position, rotation and scale
-   to the matching joints of the other two skeletons every frame.
-3. **Bind pose fix.** Compression stores a scale inside the bind matrices, so the joints' resting positions in
-   the file don't match the skin. At load, rebuild each joint from its bind matrix, corrected with the pelvis:
-   `Q = pelvis.matrixWorld × boneInverse(pelvis)`, then `jointWorld = Q × inverse(boneInverse(joint))`.
-4. **Hair, brows and mustache are flat "cards"**, not skinned. Give them their alpha texture from `textures/`,
-   turn depth writing on, attach them to the `head` joint (after step 3) so they follow the head, and add a
-   second soft see-through pass so the hair looks full rather than stringy.
-5. **Hide the `M_Hide` material.** It's a placeholder part that should stay invisible.
+## Can we use this character?
 
-## Doing more (the full demo has these)
+Yes, including in a product, with limits. The character was made with Epic's MetaHuman Creator. It is free for anyone
+with under $1 million a year in revenue, and **it must not be used to train or improve AI models**. Check
+[Epic's license page](https://www.metahuman.com/license) again before any launch, because the terms can change.
 
-The full avatar page (`avatar.html`) also handles:
+## For developers
 
-- **Arm movement without tearing:** keep the shoulder, elbow and clavicle helper joints fixed to their main
-  joint, and share the wrist turn with the forearm twist joints. If you skip this, the jacket tears when the
-  arms move.
-- **Handshapes:** finger curls, with separate thumb positions for each handshape.
-- **Signs and sentences:** arm reaching, keeping hands out of the face and body, and smooth moves between signs.
-  The wrist turn is blended separately from the wrist bend, so it never turns the impossible way round.
-- **Face markers and mouth shapes:** grammar faces (yes/no question, negation...), ASL mouth shapes (MM, OO,
-  CHA, TH, CS, puffed cheeks, PAH) and light English mouthing.
-- **Eyebrow hair that moves with the brows** (`followFace`), and skin under the jacket hidden in the shader.
-
-## Rebuilding the file
-
-The steps, using glTF-Transform 4.5 in Node (first run `npm install @gltf-transform/core@4.5 @gltf-transform/extensions@4.5 @gltf-transform/functions@4.5 @gltf-transform/cli@4.5 meshoptimizer` in the tools folder):
-
-1. Get `bruce.glb` from the converter's repository.
-2. `BODY=2 node tools/smooth.mjs in.glb smoothed.glb 10` smooths the skin weights (10 passes on the jacket, 2 on the body;
-   20 passes made the upper arms look thin).
-3. `WHITE=1 NECK=1.63 node tools/trim.mjs smoothed.glb trimmed.glb` removes the beard, the shoes and the legs
-   below the hands. It also removes the neck skin under the collar and drops the jacket colour texture, which
-   gives the plain white jacket.
-4. `npx gltf-transform meshopt trimmed.glb bruce.glb --level high --quantize-position 16 --quantize-normal 12
-   --quantize-texcoord 16`
-
-## Known limits
-
-- Don't use the model to train or improve AI models (Epic's rule). If GenSL passes $1M a year in revenue, budget for Unreal seat licences.
-- Very close up, the bent knuckles show small jagged edges.
-- The face has no shape that fully closes the lips, so OO-type shapes leave a small gap.
-- In `example.html`, `jawOpen` alone also brings the tongue forward. The demo adds lip shapes to make the
-  mouth look more natural.
+- [Controlling the signer from your own program](DRIVING.md)
+- [How the 3D character is built, its quirks and how to rebuild it](docs/model-notes.md)
